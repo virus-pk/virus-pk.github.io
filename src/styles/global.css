@@ -1,0 +1,146 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+}
+
+:root {
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --surface-2: #f0f0ed;
+  --line: rgb(10 10 12 / 0.09);
+  --ink: #0b0b0d;
+  --muted: #55555c;
+  --subtle: #8a8a92;
+  --accent: #4f46e5;
+  --accent-ink: #ffffff;
+  --glow: rgb(79 70 229 / 0.1);
+  color-scheme: light;
+}
+[data-theme='dark'] {
+  --bg: #09090b;
+  --surface: #111114;
+  --surface-2: #18181c;
+  --line: rgb(255 255 255 / 0.08);
+  --ink: #ededf0;
+  --muted: #a1a1aa;
+  --subtle: #6b6b74;
+  --accent: #8b87ff;
+  --accent-ink: #0b0b0d;
+  --glow: rgb(139 135 255 / 0.14);
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  background: var(--bg);
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-feature-settings: 'ss01', 'cv11';
+  transition: background-color 0.3s, color 0.3s;
+}
+::selection { background: var(--accent); color: var(--accent-ink); }
+
+/* Faint grid + glow behind the hero */
+.hero-bg {
+  background:
+    radial-gradient(42rem 26rem at 70% 0%, var(--glow), transparent 70%),
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 80%);
+}
+
+/* Softer fade for the flash-tile canvas so it stays visible near the edges */
+.tiles-mask {
+  mask-image: radial-gradient(ellipse 95% 85% at 50% 35%, #000 45%, transparent 95%);
+}
+
+/* 3D tile field (desktop): fades in, then replaces the flat grid and canvas */
+.hero-3d {
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  mask-image: radial-gradient(ellipse 80% 90% at 62% 55%, #000 35%, transparent 85%);
+}
+.hero-3d[data-ready] { opacity: 1; }
+#top.has-3d #tiles { display: none; }
+#top.has-3d .hero-bg { background-size: auto, 0 0, 0 0; }
+
+@layer components {
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  position: relative;
+  isolation: isolate;
+}
+/* Cursor-following spotlight on cards (set --mx/--my from JS) */
+.spot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(24rem circle at var(--mx, 50%) var(--my, 50%), var(--glow), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: -1;
+  pointer-events: none;
+}
+.spot:hover::before { opacity: 1; }
+
+}
+
+.focus-ring:focus-visible,
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 0.5rem;
+}
+
+/* Scroll reveal, enabled only when JS runs and motion is allowed */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+}
+.js [data-reveal].in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+}
+
+.pulse { position: relative; }
+.pulse::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: inherit;
+  animation: pulse 2s ease-out infinite;
+}
+@keyframes pulse {
+  from { transform: scale(1); opacity: 0.6; }
+  to { transform: scale(2.6); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse::after { animation: none; }
+}

@@ -1,0 +1,495 @@
+---
+import '../styles/global.css';
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import ProjectCard from '../components/ProjectCard.astro';
+import HeroScene from '../components/HeroScene';
+import { caseStudies, exampleReview, experience, metrics, profile, reviewSteps, services, sideProjects, skillGroups } from '../data/portfolio';
+
+const title = `${profile.name} · ${profile.role}`;
+const description =
+  'Tauqeer Ahmad, technical product and project manager with two decades in IT. Leads product and delivery for client apps in healthcare, fintech and SaaS, and uses AI to help engineering teams check builds against requirements.';
+const nav = [
+  ['work', 'Work'],
+  ['experience', 'Experience'],
+  ['about', 'About'],
+  ['contact', 'Contact'],
+];
+const [featured, ...restCases] = caseStudies;
+const canonical = 'https://virus-pk.github.io/';
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.role,
+  url: canonical,
+  image: `${canonical}avatar.jpg`,
+  sameAs: [profile.linkedin, profile.github].filter(Boolean),
+};
+// Shown only after JS runs, so the address isn't sitting in the HTML for scrapers
+const emailHidden = profile.email ? [...profile.email].reverse().join('') : '';
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://virus-pk.github.io/" />
+    <meta property="og:image" content="https://virus-pk.github.io/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Tauqeer Ahmad, Technical Product and Project Manager" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="https://virus-pk.github.io/og-image.png" />
+    <meta name="theme-color" content="#09090b" />
+    <link rel="icon" href="/favicon.ico" />
+    <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
+    <script is:inline>
+      (() => {
+        const d = document.documentElement;
+        const saved = localStorage.getItem('theme');
+        d.dataset.theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        d.classList.add('js');
+      })();
+    </script>
+  </head>
+  <body class="font-sans antialiased">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-ink">Skip to content</a>
+
+    <!-- Navigation -->
+    <header class="fixed inset-x-0 top-0 z-40 px-4 pt-4">
+      <nav aria-label="Primary" class="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-2xl border border-line bg-bg/70 py-2 pr-2 pl-4 backdrop-blur-xl">
+        <a href="#top" class="flex items-center gap-2.5 font-medium tracking-tight">
+          <img src="/avatar.jpg" alt="" width="28" height="28" class="size-7 rounded-full object-cover" />
+          <span class="max-[380px]:hidden">{profile.name}</span>
+        </a>
+        <ul id="navlinks" class="relative hidden items-center gap-1 text-sm md:flex">
+          <span id="nav-pill" aria-hidden="true" class="absolute top-0 left-0 h-full rounded-lg bg-surface-2 opacity-0 transition-all duration-300"></span>
+          {nav.map(([id, label]) => (
+            <li class="relative"><a href={`#${id}`} data-nav={id} class="block rounded-lg px-3 py-1.5 text-muted transition-colors hover:text-ink aria-[current=true]:text-ink">{label}</a></li>
+          ))}
+        </ul>
+        <div class="flex items-center gap-1.5">
+          <button id="theme" type="button" aria-label="Toggle colour theme" class="grid size-9 place-items-center rounded-lg text-muted transition hover:bg-surface-2 hover:text-ink">
+            <svg class="hidden size-[18px] dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <svg class="size-[18px] dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          </button>
+          <a href="#contact" class="hidden rounded-lg bg-ink px-3.5 py-2 text-sm font-medium text-bg transition hover:opacity-85 sm:block">Let’s talk</a>
+          <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu" class="grid size-9 place-items-center rounded-lg text-ink hover:bg-surface-2 md:hidden">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
+          </button>
+        </div>
+      </nav>
+      <div id="menu" hidden class="mx-auto mt-2 max-w-6xl rounded-2xl border border-line bg-bg/95 p-2 backdrop-blur-xl md:hidden">
+        {nav.map(([id, label]) => <a href={`#${id}`} class="block rounded-lg px-4 py-3 text-lg hover:bg-surface-2">{label}</a>)}
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section id="top" class="relative overflow-hidden px-4 pt-36 pb-20 sm:pt-44">
+        <div class="hero-bg pointer-events-none absolute inset-0" aria-hidden="true"></div>
+        <canvas id="tiles" class="tiles-mask pointer-events-none absolute inset-0 size-full" aria-hidden="true"></canvas>
+        <HeroScene client:media="(min-width: 1024px) and (prefers-reduced-motion: no-preference)" />
+        <div class="relative mx-auto max-w-6xl">
+          <aside data-reveal style="--d:320ms" aria-label="Profile summary" class="card absolute top-20 right-0 hidden w-72 rotate-[1.5deg] p-5 shadow-2xl shadow-black/20 transition duration-500 hover:rotate-0 xl:block">
+            <div class="flex items-center gap-3">
+              <img src="/avatar.jpg" alt="" width="48" height="48" class="size-12 rounded-full object-cover" />
+              <div>
+                <p class="font-semibold leading-tight">{profile.name}</p>
+                <p class="text-sm text-muted">{profile.role}</p>
+              </div>
+            </div>
+            <dl class="mt-5 space-y-3 border-t border-line pt-4 text-sm">
+              <div class="flex justify-between gap-3"><dt class="text-subtle">Now</dt><dd class="text-right">Senior PM, {experience[0].company.replace(' LLC', '')}</dd></div>
+              <div class="flex justify-between gap-3"><dt class="text-subtle">Domains</dt><dd class="text-right">Healthcare · FinTech · SaaS</dd></div>
+              <div class="flex justify-between gap-3"><dt class="text-subtle">Focus</dt><dd class="text-right">UX · AI-assisted delivery</dd></div>
+            </dl>
+          </aside>
+          <p data-reveal class="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-sm text-muted">
+            <span class="pulse size-2 rounded-full bg-emerald-500"></span>{profile.available}
+          </p>
+          <h1 data-reveal style="--d:80ms" class="mt-6 max-w-4xl text-[2.6rem] leading-[1.04] font-semibold tracking-[-0.035em] text-balance sm:text-6xl lg:text-7xl">
+            I shape client apps that feel <em class="font-serif font-normal tracking-normal text-accent">effortless</em>, and get them shipped.
+          </h1>
+          <p data-reveal style="--d:160ms" class="mt-6 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">{profile.tagline}</p>
+          <div data-reveal style="--d:240ms" class="mt-9 flex flex-wrap items-center gap-3">
+            <a href="#work" class="group inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 font-medium text-accent-ink transition hover:brightness-110">
+              See selected work <span class="transition group-hover:translate-y-0.5">↓</span>
+            </a>
+            <a href="#contact" class="rounded-xl border border-line bg-surface px-5 py-3 font-medium transition hover:border-ink/30">Get in touch</a>
+          </div>
+
+          <dl class="mt-20 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line lg:grid-cols-4">
+            {metrics.map((m, i) => (
+              <div data-reveal style={`--d:${i * 70}ms`} class="bg-bg p-5 sm:p-6">
+                <dt class="sr-only">{m.label}</dt>
+                <dd>
+                  <span class="text-4xl font-semibold tracking-tight sm:text-5xl">{m.value}<span class="text-subtle">{m.unit}</span></span>
+                  <span class="mt-2 block text-sm leading-snug text-muted">{m.label}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <!-- How I work -->
+      <section class="px-4 py-20">
+        <div class="mx-auto max-w-6xl">
+          <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+            <div data-reveal>
+              <p class="font-mono text-xs tracking-widest text-accent uppercase">What I do</p>
+              <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Where users, business and code meet</h2>
+            </div>
+          </div>
+          <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {services.map((s, i) => (
+              <div data-reveal style={`--d:${i * 70}ms`} class="card spot p-6">
+                <span class="grid size-10 place-items-center rounded-xl border border-line bg-surface-2 font-mono text-sm text-accent">0{i + 1}</span>
+                <h3 class="mt-6 text-lg font-semibold tracking-tight">{s.title}</h3>
+                <p class="mt-2 leading-relaxed text-muted">{s.body}</p>
+              </div>
+            ))}
+          </div>
+
+          <div data-reveal class="card mt-4 grid gap-8 p-6 sm:p-8 lg:grid-cols-[1fr_1.2fr] lg:gap-12">
+            <div>
+              <p class="font-mono text-xs tracking-widest text-accent uppercase">Example review</p>
+              <h3 class="mt-3 text-xl font-semibold tracking-tight sm:text-2xl">What an AI-assisted review looks like</h3>
+              <ol class="mt-5 space-y-2.5 text-muted">
+                {reviewSteps.map((step, i) => (
+                  <li class="flex gap-3 leading-relaxed"><span aria-hidden="true" class="font-mono text-sm text-subtle">{String(i + 1).padStart(2, '0')}</span>{step}</li>
+                ))}
+              </ol>
+            </div>
+            <div class="flex flex-col justify-center gap-4 border-line lg:border-l lg:pl-12">
+              <p class="text-lg leading-relaxed">{exampleReview}</p>
+              <p class="text-sm text-subtle">An illustration of how I work, not a specific client case. The agent speeds up the tracing, and the conclusion is mine.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Work -->
+      <section id="work" class="px-4 py-20">
+        <div class="mx-auto max-w-6xl">
+          <div data-reveal class="mb-10">
+            <p class="font-mono text-xs tracking-widest text-accent uppercase">Selected work</p>
+            <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Products I’ve led</h2>
+            <p class="mt-3 max-w-2xl text-muted">Client and confidential work is described without private details.</p>
+          </div>
+          <div class="grid gap-5 md:grid-cols-2">
+            <ProjectCard project={featured} featured />
+            {restCases.map((p, i) => <ProjectCard project={p} index={i} wide={restCases.length % 2 === 1 && i === restCases.length - 1} />)}
+          </div>
+
+          <div data-reveal class="mt-24 mb-10">
+            <p class="font-mono text-xs tracking-widest text-accent uppercase">Side projects</p>
+            <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Still hands-on</h2>
+            <p class="mt-3 max-w-2xl text-muted">Things I build myself to stay close to the craft.</p>
+          </div>
+          <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {sideProjects.map((p, i) => <ProjectCard project={p} index={i} />)}
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience -->
+      <section id="experience" class="px-4 py-20">
+        <div class="mx-auto max-w-6xl">
+          <div data-reveal class="mb-10 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p class="font-mono text-xs tracking-widest text-accent uppercase">Experience</p>
+              <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Two decades, one through-line</h2>
+            </div>
+            {profile.cv && (
+              <a href={profile.cv} download class="rounded-xl border border-line bg-surface px-4 py-2 text-sm font-medium transition hover:border-ink/30">Download CV ↓</a>
+            )}
+          </div>
+          <ol class="border-t border-line">
+            {experience.map((job, i) => (
+              <li data-reveal style={`--d:${i * 50}ms`} class="group grid gap-2 border-b border-line py-7 md:grid-cols-[13rem_1fr] md:gap-10">
+                <p class="font-mono text-sm text-subtle">{job.period}</p>
+                <div>
+                  <h3 class="text-lg font-semibold tracking-tight">{job.role} <span class="font-normal text-muted">at {job.company}</span></h3>
+                  <ul class="mt-3 space-y-2 text-muted">
+                    {job.highlights.map((h) => (
+                      <li class="flex gap-3 leading-relaxed"><span class="mt-[0.65em] size-1 shrink-0 rounded-full bg-accent"></span>{h}</li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <!-- About + skills -->
+      <section id="about" class="px-4 py-20">
+        <div class="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[22rem_1fr] lg:gap-16">
+          <div data-reveal class="card overflow-hidden self-start">
+            <img src="/avatar.jpg" alt={`Portrait of ${profile.name}`} width="352" height="352" loading="lazy" class="aspect-square w-full object-cover" />
+            <div class="p-5">
+              <p class="font-semibold">{profile.name}</p>
+              <p class="text-sm text-muted">{profile.role}</p>
+            </div>
+          </div>
+          <div>
+            <div data-reveal>
+              <p class="font-mono text-xs tracking-widest text-accent uppercase">About</p>
+              <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">From writing code to leading products</h2>
+              <p class="mt-6 text-lg leading-relaxed text-muted">{profile.about}</p>
+            </div>
+            <div class="mt-12 grid gap-8 sm:grid-cols-3">
+              {skillGroups.map((g, i) => (
+                <div data-reveal style={`--d:${i * 70}ms`}>
+                  <h3 class="border-b border-line pb-3 font-mono text-xs tracking-widest text-subtle uppercase">{g.title}</h3>
+                  <ul class="mt-3 space-y-2">
+                    {g.items.map((s) => <li>{s}</li>)}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="px-4 py-20">
+        <div data-reveal class="card relative mx-auto max-w-6xl overflow-hidden p-8 sm:p-14">
+          <div class="hero-bg pointer-events-none absolute inset-0 opacity-70" aria-hidden="true"></div>
+          <div class="relative grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
+            <div>
+              <p class="font-mono text-xs tracking-widest text-accent uppercase">Contact</p>
+              <h2 class="mt-3 max-w-2xl text-4xl leading-tight font-semibold tracking-tight sm:text-5xl">Have a product that needs to <em class="font-serif font-normal text-accent">just work</em>? Let’s talk.</h2>
+              <p class="mt-4 max-w-lg text-lg text-muted">Open to full-time roles, consulting and collaborations.</p>
+              <div class="mt-8 flex flex-wrap items-center gap-3">
+                {profile.email && (
+                  <div class="flex items-center rounded-xl border border-line bg-surface p-1 pl-4">
+                    <a id="email-link" data-e={emailHidden} href="#contact" class="font-medium hover:text-accent">Email me</a>
+                    <button id="copy" type="button" data-e={emailHidden} class="ml-3 rounded-lg bg-ink px-3 py-2 text-sm font-medium text-bg transition hover:opacity-85">
+                      <span data-label>Copy</span>
+                    </button>
+                  </div>
+                )}
+                {profile.linkedin && <a href={profile.linkedin} target="_blank" rel="noopener" class="rounded-xl border border-line bg-surface px-4 py-3 font-medium transition hover:border-ink/30">LinkedIn ↗</a>}
+                <a href={profile.github} target="_blank" rel="noopener" class="rounded-xl border border-line bg-surface px-4 py-3 font-medium transition hover:border-ink/30">GitHub ↗</a>
+              </div>
+            </div>
+            {profile.linkedin && (
+              <figure class="flex w-fit flex-col items-center rounded-2xl border border-line bg-surface p-3">
+                <img src="/linkedin-qr.png" alt="QR code for Tauqeer Ahmad's LinkedIn profile" width="128" height="128" class="size-36 rounded-xl bg-white p-2" />
+                <figcaption class="mt-2 text-xs text-muted">Scan to connect on LinkedIn</figcaption>
+              </figure>
+            )}
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="px-4 pt-6 pb-10">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 text-sm text-subtle">
+        <p>© {new Date().getFullYear()} {profile.name}</p>
+        <a href="#top" class="hover:text-ink">Back to top ↑</a>
+      </div>
+    </footer>
+
+    <div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-xl bg-ink px-4 py-2.5 text-sm font-medium text-bg opacity-0 shadow-xl transition duration-300"></div>
+
+    <script>
+      const root = document.documentElement;
+
+      // Theme toggle
+      document.getElementById('theme')?.addEventListener('click', () => {
+        const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        localStorage.setItem('theme', next);
+      });
+
+      // Mobile menu
+      const menuBtn = document.getElementById('menu-btn')!;
+      const menu = document.getElementById('menu')!;
+      const setMenu = (open: boolean) => {
+        menu.hidden = !open;
+        menuBtn.setAttribute('aria-expanded', String(open));
+      };
+      menuBtn.addEventListener('click', () => setMenu(menu.hidden));
+      menu.addEventListener('click', (e) => (e.target as HTMLElement).closest('a') && setMenu(false));
+      document.addEventListener('keydown', (e) => e.key === 'Escape' && setMenu(false));
+
+      // Scroll reveal
+      const io = new IntersectionObserver(
+        (entries) => entries.forEach((en) => en.isIntersecting && (en.target.classList.add('in'), io.unobserve(en.target))),
+        { rootMargin: '0px 0px -8% 0px' },
+      );
+      document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+
+      // Scroll-spy with a sliding pill
+      const pill = document.getElementById('nav-pill')!;
+      const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav]')];
+      const setActive = (id: string | null) => {
+        let found = false;
+        links.forEach((a) => {
+          const on = a.dataset.nav === id;
+          a.setAttribute('aria-current', String(on));
+          if (on) {
+            found = true;
+            const li = a.parentElement!;
+            pill.style.transform = `translateX(${li.offsetLeft}px)`;
+            pill.style.width = `${li.offsetWidth}px`;
+          }
+        });
+        pill.style.opacity = found ? '1' : '0';
+      };
+      const spy = () => {
+        const y = window.scrollY + window.innerHeight * 0.35;
+        let current: string | null = null;
+        for (const a of links) {
+          const s = document.getElementById(a.dataset.nav!);
+          if (s && s.offsetTop <= y) current = a.dataset.nav!;
+        }
+        setActive(current);
+      };
+      addEventListener('scroll', spy, { passive: true });
+      addEventListener('resize', spy);
+      spy();
+
+      // Card spotlight
+      document.querySelectorAll<HTMLElement>('.spot').forEach((el) =>
+        el.addEventListener('pointermove', (e) => {
+          const r = el.getBoundingClientRect();
+          el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+          el.style.setProperty('--my', `${e.clientY - r.top}px`);
+        }),
+      );
+
+      // Rebuild the email address in the browser
+      const decode = (el: HTMLElement | null) => [...(el?.dataset.e ?? '')].reverse().join('');
+      const emailLink = document.getElementById('email-link');
+      if (emailLink) {
+        const addr = decode(emailLink);
+        emailLink.setAttribute('href', `mailto:${addr}`);
+        emailLink.textContent = addr;
+      }
+
+      // Copy email
+      const toast = document.getElementById('toast')!;
+      let t: number;
+      document.getElementById('copy')?.addEventListener('click', async (e) => {
+        const btn = e.currentTarget as HTMLButtonElement;
+        const label = btn.querySelector('[data-label]')!;
+        try {
+          await navigator.clipboard.writeText(decode(btn));
+          toast.textContent = 'Email copied to clipboard';
+          label.textContent = 'Copied ✓';
+        } catch {
+          toast.textContent = 'Copy failed, please select the address';
+        }
+        toast.classList.remove('opacity-0', 'translate-y-4');
+        clearTimeout(t);
+        t = window.setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-4');
+          label.textContent = 'Copy';
+        }, 2000);
+      });
+    </script>
+    <script>
+      // Flash tile: a bright cell races through the empty grid cells behind the hero,
+      // leaving a fading trail on the tiles it has passed.
+      const canvas = document.getElementById('tiles') as HTMLCanvasElement | null;
+      const hero = document.getElementById('top');
+      if (canvas && hero && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const ctx = canvas.getContext('2d')!;
+        const CELL = 56; // matches .hero-bg grid size
+        const STEP_MS = 55; // time per move: high speed
+        const DECAY = 0.0016; // trail fade per ms (~600ms tail)
+        let cols = 0, rows = 0, dpr = 1;
+        let blocked = new Uint8Array(0);
+        let heat = new Float32Array(0);
+        let head = { x: 0, y: 0 }, dir = { x: 1, y: 0 };
+        let accent = '79 70 229';
+
+        const readAccent = () => {
+          const c = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+          const m = c.match(/^#([0-9a-f]{6})$/i);
+          if (m) { const n = parseInt(m[1], 16); accent = `${n >> 16} ${(n >> 8) & 255} ${n & 255}`; }
+        };
+        const free = (x: number, y: number) => x >= 0 && y >= 0 && x < cols && y < rows && !blocked[y * cols + x];
+
+        const layout = () => {
+          const r = canvas.getBoundingClientRect();
+          dpr = Math.min(devicePixelRatio || 1, 2);
+          canvas.width = r.width * dpr; canvas.height = r.height * dpr;
+          cols = Math.floor(r.width / CELL); rows = Math.floor(r.height / CELL); // whole cells only
+          blocked = new Uint8Array(cols * rows);
+          heat = new Float32Array(cols * rows);
+          // Keep the flash out of cells behind text, buttons and cards
+          hero.querySelectorAll('[data-reveal], dl, aside').forEach((el) => {
+            const b = el.getBoundingClientRect();
+            if (!b.width || getComputedStyle(el).display === 'none') return;
+            const x0 = Math.floor((b.left - r.left) / CELL), x1 = Math.floor((b.right - r.left) / CELL);
+            const y0 = Math.floor((b.top - r.top) / CELL), y1 = Math.floor((b.bottom - r.top) / CELL);
+            for (let y = Math.max(0, y0); y <= Math.min(rows - 1, y1); y++)
+              for (let x = Math.max(0, x0); x <= Math.min(cols - 1, x1); x++) blocked[y * cols + x] = 1;
+          });
+          if (!free(head.x, head.y)) {
+            const open = [...blocked.keys()].filter((i) => !blocked[i]);
+            const i = open[Math.floor(Math.random() * open.length)] ?? 0;
+            head = { x: i % cols, y: Math.floor(i / cols) };
+          }
+        };
+
+        const move = () => {
+          // Mostly keep going straight, sometimes turn; never reverse unless stuck
+          const opts = [dir, { x: dir.y, y: -dir.x }, { x: -dir.y, y: dir.x }].filter((d) => free(head.x + d.x, head.y + d.y));
+          let d = opts[0] === dir && Math.random() > 0.3 ? dir : opts[Math.floor(Math.random() * opts.length)];
+          if (!d) d = free(head.x - dir.x, head.y - dir.y) ? { x: -dir.x, y: -dir.y } : dir;
+          dir = d;
+          if (free(head.x + d.x, head.y + d.y)) { head = { x: head.x + d.x, y: head.y + d.y }; }
+          heat[head.y * cols + head.x] = 1;
+        };
+
+        let last = 0, acc = 0, running = false;
+        const frame = (t: number) => {
+          if (!running) return;
+          if (hero.classList.contains('has-3d')) { running = false; return; } // 3D scene took over
+          const dt = Math.min(t - (last || t), 100); last = t; acc += dt;
+          while (acc >= STEP_MS) { move(); acc -= STEP_MS; }
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          for (let i = 0; i < heat.length; i++) {
+            if (heat[i] <= 0) continue;
+            heat[i] = Math.max(0, heat[i] - DECAY * dt);
+            const x = (i % cols) * CELL, y = Math.floor(i / cols) * CELL;
+            const isHead = i === head.y * cols + head.x;
+            ctx.fillStyle = `rgb(${accent} / ${isHead ? 0.7 : heat[i] * heat[i] * 0.4})`;
+            ctx.fillRect(x + 1, y + 1, CELL - 1, CELL - 1);
+          }
+          // Glow around the head
+          const hx = head.x * CELL + CELL / 2, hy = head.y * CELL + CELL / 2;
+          const g = ctx.createRadialGradient(hx, hy, 0, hx, hy, CELL * 1.6);
+          g.addColorStop(0, `rgb(${accent} / 0.35)`); g.addColorStop(1, `rgb(${accent} / 0)`);
+          ctx.fillStyle = g; ctx.fillRect(hx - CELL * 2, hy - CELL * 2, CELL * 4, CELL * 4);
+          requestAnimationFrame(frame);
+        };
+        const start = () => { if (!running) { running = true; last = 0; requestAnimationFrame(frame); } };
+
+        readAccent(); layout();
+        new MutationObserver(readAccent).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        new ResizeObserver(layout).observe(hero);
+        new IntersectionObserver(([e]) => (e.isIntersecting && !hero.classList.contains('has-3d') ? start() : (running = false))).observe(hero);
+      }
+    </script>
+  </body>
+</html>
