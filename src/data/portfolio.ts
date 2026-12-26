@@ -72,6 +72,8 @@ export type Project = {
   link?: string;
   linkLabel?: string;
   repo?: string;
+  /** Path of this project's case study page, e.g. '/work/synkli/'. */
+  page?: string;
   image?: string;
   /** Short word shown on the cover when there is no screenshot. */
   cover?: string;
@@ -103,6 +105,7 @@ export const caseStudies: Project[] = [
       'Helped grow an automated recurring-billing platform used by hundreds of businesses processing millions each month, through its Y Combinator (W22) journey. Led integrations with around 50 payment gateways, including Stripe, PayPal and GoCardless.',
     link: 'https://www.subscriptionflow.com/',
     linkLabel: 'Visit site',
+    page: '/work/subscriptionflow/',
   },
   {
     title: 'Synkli',
@@ -115,6 +118,7 @@ export const caseStudies: Project[] = [
       'Supported the launch of a tax-reduction app serving hundreds of thousands of Australian users at tax time. Ran roadmap and OKRs with the engineering team and cut time-to-market by 15% through tighter sprint planning.',
     link: 'https://synkli.com.au/',
     linkLabel: 'Visit site',
+    page: '/work/synkli/',
   },
   {
     title: 'FIFA World Cup Qatar 2022 Website',
@@ -214,3 +218,123 @@ export const skillGroups = [
   },
 ];
 
+
+// Services page (/services/).
+export const servicesIntro = {
+  lead: 'I help founders of small payments, billing and finance startups who do not have a product manager yet.',
+  body: 'In one 90-minute session we cut everything you could build down to the next six weeks: what ships, what waits, and which integrations earn their place.',
+};
+
+export const fit = [
+  'You run a payments, billing or finance startup of 2 to 12 people.',
+  'You do not have a product manager yet.',
+  'There is more to build than the team can ship, and a wrong pick costs weeks.',
+];
+
+export const offers = [
+  {
+    tag: 'Start here',
+    title: 'Product session',
+    summary: 'One working session on the product decision in front of you. You leave with a plan your team can follow.',
+    facts: [
+      ['Length', '90 minutes'],
+      ['Price', '$250, paid when you book'],
+      ['You get', 'A one-page plan within two working days'],
+    ],
+  },
+  {
+    tag: 'Next step',
+    title: 'One workflow, automated',
+    summary: 'One manual finance workflow, such as chasing failed payments, automated for your team at a fixed price.',
+    facts: [
+      ['Length', 'Two weeks'],
+      ['Price', 'Fixed, agreed before work starts'],
+      ['Starts with', 'A product session, so the workflow is clear first'],
+    ],
+  },
+];
+
+export const sessionTopics = [
+  { title: 'Scope an MVP', body: 'Decide what the first release must do, and what it can leave out.' },
+  { title: 'Plan the next six weeks', body: 'Put everything you could build in order: what ships and what waits.' },
+  { title: 'Find where AI saves time', body: 'Look at one part of your team’s work and find the steps AI can take over.' },
+];
+
+export const sessionSteps = [
+  { title: 'Write to me', body: 'Send two or three lines about what you are building and the decision you are stuck on.' },
+  { title: 'We meet for 90 minutes', body: 'We list everything you could build and cut it down to the next six weeks.' },
+  { title: 'You get the plan', body: 'A one-page plan reaches you within two working days. It says what ships, what waits and which integrations earn their place.' },
+];
+
+export const proof = [
+  'I was a product manager on SubscriptionFlow (YC W22), a recurring billing platform, where I led integrations with around 50 payment gateways.',
+  'I set the product roadmap and OKRs for Synkli, an Australian tax app, and supported its launch.',
+  'I started as a developer about twenty years ago. That background helps me ask the right questions and spot risks early.',
+];
+
+// Case study pages (/work/<slug>/). Keep every line to facts that are already public.
+export type CaseStudyPage = {
+  slug: string;
+  name: string;
+  title: string;
+  summary: string;
+  facts: [string, string][];
+  product: string;
+  did: string[];
+  helps: string[];
+  link?: string;
+};
+
+export const caseStudyPages: CaseStudyPage[] = [
+  {
+    slug: 'subscriptionflow',
+    name: 'SubscriptionFlow',
+    title: 'Around 50 payment gateways on one billing platform',
+    summary:
+      'I was a product manager on SubscriptionFlow, a recurring billing platform, through its Y Combinator (W22) funding. I led its payment gateway integrations.',
+    facts: [
+      ['Role', 'Product Manager'],
+      ['Company', 'Techloyce'],
+      ['Period', 'Dec 2019 – Apr 2024'],
+      ['Domain', 'SaaS billing · Payments · ERP & CRM'],
+    ],
+    product:
+      'SubscriptionFlow is an automated recurring billing platform. Hundreds of businesses use it, and together they process millions each month. It was part of Y Combinator’s Winter 2022 batch.',
+    did: [
+      'Helped grow the platform through its Y Combinator (W22) funding.',
+      'Led integrations with around 50 payment gateways, including Stripe, PayPal and GoCardless.',
+      'Worked as lead consultant on Odoo, Zoho and SugarCRM implementations.',
+    ],
+    helps: [
+      'Which payment gateway or integration to add next, and which to leave out.',
+      'What belongs in the billing core, and what should stay a custom request.',
+      'How to connect billing to the ERP or CRM your customers already use.',
+    ],
+    link: 'https://www.subscriptionflow.com/',
+  },
+  {
+    slug: 'synkli',
+    name: 'Synkli',
+    title: 'Roadmap and launch for an Australian tax app',
+    summary:
+      'I was the senior product manager for Synkli, a tax app for Australian users on mobile and web. I set the roadmap and OKRs and supported the launch.',
+    facts: [
+      ['Role', 'Senior Product Manager'],
+      ['Company', 'The Kalculators'],
+      ['Period', 'May 2024 – Sep 2024'],
+      ['Domain', 'FinTech · Tax · Mobile & web'],
+    ],
+    product: 'Synkli is a tax app for Australian users. It runs on mobile and on the web, and its busiest period is tax time.',
+    did: [
+      'Set the FinTech product roadmap and OKRs.',
+      'Ran the roadmap and OKRs with the engineering team, sprint by sprint.',
+      'Supported the launch of the app.',
+    ],
+    helps: [
+      'What must be in the first release, and what can wait until after launch.',
+      'How to turn a roadmap into OKRs the team can follow each sprint.',
+      'How to plan a launch around a date that cannot move.',
+    ],
+    link: 'https://synkli.com.au/',
+  },
+];

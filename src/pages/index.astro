@@ -11,11 +11,13 @@ import { caseStudies, exampleReview, experience, metrics, profile, reviewSteps, 
 const title = `${profile.name} · ${profile.role}`;
 const description =
   'Tauqeer Ahmad, technical product and project manager with two decades in IT. Leads product and delivery for client apps in healthcare, fintech and SaaS, and uses AI to help engineering teams check builds against requirements.';
+// '#id' entries scroll within this page and take part in the scroll-spy; others are separate pages.
 const nav = [
-  ['work', 'Work'],
-  ['experience', 'Experience'],
-  ['about', 'About'],
-  ['contact', 'Contact'],
+  ['#work', 'Work'],
+  ['/services/', 'Services'],
+  ['#experience', 'Experience'],
+  ['#about', 'About'],
+  ['#contact', 'Contact'],
 ];
 const [featured, ...restCases] = caseStudies;
 const canonical = 'https://virus-pk.github.io/';
@@ -75,8 +77,8 @@ const emailHidden = profile.email ? [...profile.email].reverse().join('') : '';
         </a>
         <ul id="navlinks" class="relative hidden items-center gap-1 text-sm md:flex">
           <span id="nav-pill" aria-hidden="true" class="absolute top-0 left-0 h-full rounded-lg bg-surface-2 opacity-0 transition-all duration-300"></span>
-          {nav.map(([id, label]) => (
-            <li class="relative"><a href={`#${id}`} data-nav={id} class="block rounded-lg px-3 py-1.5 text-muted transition-colors hover:text-ink aria-[current=true]:text-ink">{label}</a></li>
+          {nav.map(([href, label]) => (
+            <li class="relative"><a href={href} data-nav={href.startsWith('#') ? href.slice(1) : undefined} class="block rounded-lg px-3 py-1.5 text-muted transition-colors hover:text-ink aria-[current=true]:text-ink">{label}</a></li>
           ))}
         </ul>
         <div class="flex items-center gap-1.5">
@@ -91,7 +93,7 @@ const emailHidden = profile.email ? [...profile.email].reverse().join('') : '';
         </div>
       </nav>
       <div id="menu" hidden class="mx-auto mt-2 max-w-6xl rounded-2xl border border-line bg-bg/95 p-2 backdrop-blur-xl md:hidden">
-        {nav.map(([id, label]) => <a href={`#${id}`} class="block rounded-lg px-4 py-3 text-lg hover:bg-surface-2">{label}</a>)}
+        {nav.map(([href, label]) => <a href={href} class="block rounded-lg px-4 py-3 text-lg hover:bg-surface-2">{label}</a>)}
       </div>
     </header>
 
@@ -152,6 +154,7 @@ const emailHidden = profile.email ? [...profile.email].reverse().join('') : '';
               <p class="font-mono text-xs tracking-widest text-accent uppercase">What I do</p>
               <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Where users, business and code meet</h2>
             </div>
+            <a data-reveal href="/services/" class="rounded-xl border border-line bg-surface px-4 py-2 text-sm font-medium transition hover:border-ink/30">Services and pricing →</a>
           </div>
           <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {services.map((s, i) => (

@@ -62,8 +62,9 @@ const mock = p.mock ?? 'dashboard';
     <ul class="mt-5 flex flex-wrap gap-1.5">
       {p.stack.split(/\s*[·,]\s*/).map((t) => <li class="rounded-full border border-line px-2.5 py-0.5 text-xs text-muted">{t}</li>)}
     </ul>
-    {(p.link || p.repo) && (
+    {(p.page || p.link || p.repo) && (
       <div class="mt-5 flex gap-5 text-sm font-medium">
+        {p.page && <a href={p.page} class="group/l inline-flex items-center gap-1 text-ink hover:text-accent">Read case study <span class="transition group-hover/l:translate-x-0.5">→</span></a>}
         {p.link && <a href={p.link} target="_blank" rel="noopener" class="group/l inline-flex items-center gap-1 text-ink hover:text-accent">{p.linkLabel ?? 'Live site'} <span class="transition group-hover/l:translate-x-0.5 group-hover/l:-translate-y-0.5">↗</span></a>}
         {p.repo && <a href={p.repo} target="_blank" rel="noopener" class="group/l inline-flex items-center gap-1 text-ink hover:text-accent">View code <span class="transition group-hover/l:translate-x-0.5 group-hover/l:-translate-y-0.5">↗</span></a>}
       </div>
