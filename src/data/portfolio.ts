@@ -222,7 +222,7 @@ export const skillGroups = [
 // Services page (/services/).
 export const servicesIntro = {
   lead: 'I help founders of small payments, billing and finance startups who do not have a product manager yet.',
-  body: 'In one 90-minute session we cut everything you could build down to the next six weeks: what ships, what waits, and which integrations earn their place.',
+  body: 'In one 90-minute session we settle one product decision. You get a one-page plan within two working days.',
 };
 
 export const fit = [
@@ -231,44 +231,50 @@ export const fit = [
   'There is more to build than the team can ship, and a wrong pick costs weeks.',
 ];
 
-export const offers = [
-  {
-    tag: 'Start here',
-    title: 'Product session',
-    summary: 'One working session on the product decision in front of you. You leave with a plan your team can follow.',
-    facts: [
-      ['Length', '90 minutes'],
-      ['Price', '$250, paid when you book'],
-      ['You get', 'A one-page plan within two working days'],
-    ],
-  },
-  {
-    tag: 'Next step',
-    title: 'One workflow, automated',
-    summary: 'One manual finance workflow, such as chasing failed payments, automated for your team at a fixed price.',
-    facts: [
-      ['Length', 'Two weeks'],
-      ['Price', 'Fixed, agreed before work starts'],
-      ['Starts with', 'A product session, so the workflow is clear first'],
-    ],
-  },
-];
+export const offer = {
+  title: 'Product session',
+  summary: 'One working session on one product decision. You choose the question before we meet, and you leave with a plan your team can follow.',
+  facts: [
+    ['Length', '90 minutes'],
+    ['Price', '$250 per session'],
+    ['You get', 'A one-page plan within two working days'],
+  ],
+};
 
+// One session covers one of these questions.
 export const sessionTopics = [
-  { title: 'Scope an MVP', body: 'Decide what the first release must do, and what it can leave out.' },
-  { title: 'Plan the next six weeks', body: 'Put everything you could build in order: what ships and what waits.' },
-  { title: 'Find where AI saves time', body: 'Look at one part of your team’s work and find the steps AI can take over.' },
+  { title: 'What goes into the MVP?', body: 'We decide what the first release must do, and what it can leave out.' },
+  { title: 'What do we build in the next six weeks?', body: 'We cut everything you could build down to what ships, what waits, and which integrations earn their place.' },
+  { title: 'Where can AI save us time?', body: 'We look at one part of your team’s work and find the steps AI can take over.' },
 ];
 
 export const sessionSteps = [
-  { title: 'Write to me', body: 'Send two or three lines about what you are building and the decision you are stuck on.' },
-  { title: 'We meet for 90 minutes', body: 'We list everything you could build and cut it down to the next six weeks.' },
-  { title: 'You get the plan', body: 'A one-page plan reaches you within two working days. It says what ships, what waits and which integrations earn their place.' },
+  { title: 'Write to me', body: 'Send two or three lines about what you are building and the question you want settled.' },
+  { title: 'We meet for 90 minutes', body: 'We work through that one question until there is a decision.' },
+  { title: 'You get the plan', body: 'A one-page plan reaches you within two working days. It records the decision, what ships first and what waits.' },
 ];
+
+// Shown as an illustration. The company and every line in it are made up.
+export const samplePlan = {
+  company: 'A made-up billing startup with five people',
+  question: 'What do we build in the next six weeks?',
+  decision: 'Finish failed-payment recovery before adding a second payment gateway.',
+  ships: [
+    'Automatic retries for failed card payments, with a reminder email after each attempt.',
+    'One view of unpaid invoices, so support stops checking by hand.',
+    'Webhook alerts for the two customers who asked for them.',
+  ],
+  waits: [
+    ['Second payment gateway', 'Wait until a signed customer needs it.'],
+    ['Custom report builder', 'Three requests so far, and each one is different.'],
+    ['Mobile app', 'No customer has asked for it.'],
+  ],
+  firstStep: 'Agree the retry schedule with the two largest customers this week.',
+};
 
 export const proof = [
   'I was a product manager on SubscriptionFlow (YC W22), a recurring billing platform, where I led integrations with around 50 payment gateways.',
-  'I set the product roadmap and OKRs for Synkli, an Australian tax app, and supported its launch.',
+  'At The Kalculators I set the FinTech product roadmap and OKRs and supported the launch of Synkli, an Australian tax app.',
   'I started as a developer about twenty years ago. That background helps me ask the right questions and spot risks early.',
 ];
 
@@ -315,25 +321,25 @@ export const caseStudyPages: CaseStudyPage[] = [
   {
     slug: 'synkli',
     name: 'Synkli',
-    title: 'Roadmap and launch for an Australian tax app',
+    title: 'Roadmap, OKRs and launch support for an Australian tax app',
     summary:
-      'I was the senior product manager for Synkli, a tax app for Australian users on mobile and web. I set the roadmap and OKRs and supported the launch.',
+      'As senior product manager at The Kalculators, I set the FinTech product roadmap and OKRs and supported the launch of Synkli, a tax app for Australian users.',
     facts: [
       ['Role', 'Senior Product Manager'],
       ['Company', 'The Kalculators'],
       ['Period', 'May 2024 – Sep 2024'],
       ['Domain', 'FinTech · Tax · Mobile & web'],
     ],
-    product: 'Synkli is a tax app for Australian users. It runs on mobile and on the web, and its busiest period is tax time.',
+    product: 'Synkli is a tax app for Australian users. It runs on mobile and on the web.',
     did: [
       'Set the FinTech product roadmap and OKRs.',
       'Ran the roadmap and OKRs with the engineering team, sprint by sprint.',
-      'Supported the launch of the app.',
+      'Supported the launch of Synkli.',
     ],
     helps: [
       'What must be in the first release, and what can wait until after launch.',
       'How to turn a roadmap into OKRs the team can follow each sprint.',
-      'How to plan a launch around a date that cannot move.',
+      'How to keep the roadmap, OKRs and sprint plans in step as a launch gets close.',
     ],
     link: 'https://synkli.com.au/',
   },

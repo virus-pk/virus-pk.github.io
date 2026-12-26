@@ -34,7 +34,7 @@ Sections on the home page: hero, metrics, Work (case studies and side projects),
 ### Common edits
 
 - **Change text or add a project:** edit `src/data/portfolio.ts`. Case studies go in `caseStudies`, other projects in `sideProjects`. A screenshot is optional: put it in `public/projects/` and set `image`.
-- **Change the offer or price:** edit `offers` in `src/data/portfolio.ts`.
+- **Change the offer or price:** edit `offer` in `src/data/portfolio.ts`.
 - **Add a case study page:** add an entry to `caseStudyPages`, then set `page: '/work/<slug>/'` on its card in `caseStudies`.
 - **Add a CV download:** put the PDF in `public/` and set `profile.cv` to its path. The CV button stays hidden while `cv` is empty.
 - **Change colours:** edit the theme variables in `src/styles/global.css`.
