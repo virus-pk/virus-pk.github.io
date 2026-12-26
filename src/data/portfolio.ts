@@ -236,8 +236,8 @@ export const offer = {
   summary: 'One working session on one product decision. You choose the question before we meet, and you leave with a plan your team can follow.',
   facts: [
     ['Length', '90 minutes'],
-    ['Price', '$250 per session'],
-    ['You get', 'A one-page plan within two working days'],
+    ['Price', 'US$250. This covers my preparation, the session and the written plan.'],
+    ['You get', 'A one-page written plan within two working days'],
   ],
 };
 
@@ -249,16 +249,21 @@ export const sessionTopics = [
 ];
 
 export const sessionSteps = [
-  { title: 'Write to me', body: 'Send two or three lines about what you are building and the question you want settled.' },
+  { title: 'Write to me', body: 'Send two or three lines about what you are building and the question you want settled. Add your backlog or roadmap in any form, and I will read it before we meet.' },
   { title: 'We meet for 90 minutes', body: 'We work through that one question until there is a decision.' },
-  { title: 'You get the plan', body: 'A one-page plan reaches you within two working days. It records the decision, what ships first and what waits.' },
+  { title: 'You get the plan', body: 'A one-page plan reaches you within two working days. It records the decision and the reasons for it, what ships, what waits and the first step.' },
 ];
 
-// Shown as an illustration. The company and every line in it are made up.
+// Shown as an illustration. The company, the numbers and every line in it are made up.
 export const samplePlan = {
   company: 'A made-up billing startup with five people',
   question: 'What do we build in the next six weeks?',
   decision: 'Finish failed-payment recovery before adding a second payment gateway.',
+  why: [
+    'About 6 in 100 invoices fail on the first charge, and support chases each one by hand.',
+    'One prospect has asked for the second gateway. No signed customer needs it yet.',
+    'The gateway would take most of the six weeks, and the team has two engineers.',
+  ],
   ships: [
     'Automatic retries for failed card payments, with a reminder email after each attempt.',
     'One view of unpaid invoices, so support stops checking by hand.',
@@ -270,6 +275,7 @@ export const samplePlan = {
     ['Mobile app', 'No customer has asked for it.'],
   ],
   firstStep: 'Agree the retry schedule with the two largest customers this week.',
+  revisit: 'Reopen the gateway decision when a customer signs and needs it.',
 };
 
 export const proof = [

@@ -108,7 +108,7 @@ const cards = caseStudyPages.flatMap((c) => {
             <p class="font-mono text-xs tracking-widest text-accent uppercase">Sample plan</p>
             <h3 class="mt-3 text-xl font-semibold tracking-tight sm:text-2xl">What the one-page plan looks like</h3>
           </div>
-          <p class="text-sm text-subtle">An illustration with a made-up company, not a client plan.</p>
+          <p class="text-sm text-subtle">An illustration with a made-up company and made-up numbers, not a client plan.</p>
         </div>
         <dl class="mt-6 grid gap-x-12 gap-y-6 lg:grid-cols-2">
           <div>
@@ -122,6 +122,16 @@ const cards = caseStudyPages.flatMap((c) => {
           <div class="lg:col-span-2">
             <dt class="font-mono text-xs tracking-widest text-subtle uppercase">Decision</dt>
             <dd class="mt-2 text-lg leading-relaxed font-medium">{samplePlan.decision}</dd>
+          </div>
+          <div class="lg:col-span-2">
+            <dt class="font-mono text-xs tracking-widest text-subtle uppercase">Why</dt>
+            <dd class="mt-3">
+              <ul class="space-y-2">
+                {samplePlan.why.map((line) => (
+                  <li class="flex gap-3 leading-relaxed"><span class="mt-[0.65em] size-1 shrink-0 rounded-full bg-accent"></span>{line}</li>
+                ))}
+              </ul>
+            </dd>
           </div>
           <div>
             <dt class="font-mono text-xs tracking-widest text-subtle uppercase">Ships in the next six weeks</dt>
@@ -143,9 +153,13 @@ const cards = caseStudyPages.flatMap((c) => {
               </ul>
             </dd>
           </div>
-          <div class="border-t border-line pt-6 lg:col-span-2">
+          <div class="border-t border-line pt-6">
             <dt class="font-mono text-xs tracking-widest text-subtle uppercase">First step</dt>
             <dd class="mt-2 leading-relaxed">{samplePlan.firstStep}</dd>
+          </div>
+          <div class="border-line pt-0 lg:border-t lg:pt-6">
+            <dt class="font-mono text-xs tracking-widest text-subtle uppercase">Revisit when</dt>
+            <dd class="mt-2 leading-relaxed">{samplePlan.revisit}</dd>
           </div>
         </dl>
       </div>
