@@ -1,9 +1,13 @@
 ---
 import Page from '../layouts/Page.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { caseStudies, fit, offers, proof, servicesIntro, sessionSteps, sessionTopics } from '../data/portfolio';
+import { caseStudies, caseStudyPages, fit, offers, proof, servicesIntro, sessionSteps, sessionTopics } from '../data/portfolio';
 
-const withPages = caseStudies.filter((p) => p.page);
+// Home page cards, with the case study page's own summary as the text
+const cards = caseStudyPages.flatMap((c) => {
+  const card = caseStudies.find((p) => p.page === `/work/${c.slug}/`);
+  return card ? [{ ...card, description: c.summary }] : [];
+});
 ---
 <Page
   title="Services"
@@ -114,7 +118,7 @@ const withPages = caseStudies.filter((p) => p.page);
         ))}
       </ul>
       <div class="grid gap-5 md:grid-cols-2">
-        {withPages.map((p, i) => <ProjectCard project={p} index={i} />)}
+        {cards.map((p, i) => <ProjectCard project={p} index={i} />)}
       </div>
     </div>
   </section>
