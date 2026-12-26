@@ -72,6 +72,8 @@ export type Project = {
   link?: string;
   linkLabel?: string;
   repo?: string;
+  /** Path of this project's case study page, e.g. '/work/synkli/'. */
+  page?: string;
   image?: string;
   /** Short word shown on the cover when there is no screenshot. */
   cover?: string;
@@ -103,6 +105,7 @@ export const caseStudies: Project[] = [
       'Helped grow an automated recurring-billing platform used by hundreds of businesses processing millions each month, through its Y Combinator (W22) journey. Led integrations with around 50 payment gateways, including Stripe, PayPal and GoCardless.',
     link: 'https://www.subscriptionflow.com/',
     linkLabel: 'Visit site',
+    page: '/work/subscriptionflow/',
   },
   {
     title: 'Synkli',
@@ -115,6 +118,7 @@ export const caseStudies: Project[] = [
       'Supported the launch of a tax-reduction app serving hundreds of thousands of Australian users at tax time. Ran roadmap and OKRs with the engineering team and cut time-to-market by 15% through tighter sprint planning.',
     link: 'https://synkli.com.au/',
     linkLabel: 'Visit site',
+    page: '/work/synkli/',
   },
   {
     title: 'FIFA World Cup Qatar 2022 Website',
@@ -214,3 +218,135 @@ export const skillGroups = [
   },
 ];
 
+
+// Services page (/services/).
+export const servicesIntro = {
+  lead: 'I help founders of small payments, billing and finance startups who do not have a product manager yet.',
+  body: 'In one 90-minute session we settle one product decision. You get a one-page plan within two working days.',
+};
+
+export const fit = [
+  'You run a payments, billing or finance startup of 2 to 12 people.',
+  'You do not have a product manager yet.',
+  'There is more to build than the team can ship, and a wrong pick costs weeks.',
+];
+
+export const offer = {
+  title: 'Product session',
+  summary: 'One working session on one product decision. You choose the question before we meet, and you leave with a plan your team can follow.',
+  facts: [
+    ['Length', '90 minutes'],
+    ['Price', 'US$250. This covers my preparation, the session and the written plan.'],
+    ['You get', 'A one-page written plan within two working days'],
+  ],
+};
+
+// One session covers one of these questions.
+export const sessionTopics = [
+  { title: 'What goes into the MVP?', body: 'We decide what the first release must do, and what it can leave out.' },
+  { title: 'What do we build in the next six weeks?', body: 'We cut everything you could build down to what ships, what waits, and which integrations earn their place.' },
+  { title: 'Where can AI save us time?', body: 'We look at one part of your team’s work and find the steps AI can take over.' },
+];
+
+export const sessionSteps = [
+  { title: 'Write to me', body: 'Send two or three lines about what you are building and the question you want settled. Add your backlog or roadmap in any form, and I will read it before we meet.' },
+  { title: 'We meet for 90 minutes', body: 'We work through that one question until there is a decision.' },
+  { title: 'You get the plan', body: 'A one-page plan reaches you within two working days. It records the decision and the reasons for it, what ships, what waits and the first step.' },
+];
+
+// Shown as an illustration. The company, the numbers and every line in it are made up.
+export const samplePlan = {
+  company: 'A made-up billing startup with five people',
+  question: 'What do we build in the next six weeks?',
+  decision: 'Finish failed-payment recovery before adding a second payment gateway.',
+  why: [
+    'About 6 in 100 invoices fail on the first charge, and support chases each one by hand.',
+    'One prospect has asked for the second gateway. No signed customer needs it yet.',
+    'The gateway would take most of the six weeks, and the team has two engineers.',
+  ],
+  ships: [
+    'Automatic retries for failed card payments, with a reminder email after each attempt.',
+    'One view of unpaid invoices, so support stops checking by hand.',
+    'Webhook alerts for the two customers who asked for them.',
+  ],
+  waits: [
+    ['Second payment gateway', 'Wait until a signed customer needs it.'],
+    ['Custom report builder', 'Three requests so far, and each one is different.'],
+    ['Mobile app', 'No customer has asked for it.'],
+  ],
+  firstStep: 'Agree the retry schedule with the two largest customers this week.',
+  revisit: 'Reopen the gateway decision when a customer signs and needs it.',
+};
+
+export const proof = [
+  'I was a product manager on SubscriptionFlow (YC W22), a recurring billing platform, where I led integrations with around 50 payment gateways.',
+  'At The Kalculators I set the FinTech product roadmap and OKRs and supported the launch of Synkli, an Australian tax app.',
+  'I started as a developer about twenty years ago. That background helps me ask the right questions and spot risks early.',
+];
+
+// Case study pages (/work/<slug>/). Keep every line to facts that are already public.
+export type CaseStudyPage = {
+  slug: string;
+  name: string;
+  title: string;
+  summary: string;
+  facts: [string, string][];
+  product: string;
+  did: string[];
+  helps: string[];
+  link?: string;
+};
+
+export const caseStudyPages: CaseStudyPage[] = [
+  {
+    slug: 'subscriptionflow',
+    name: 'SubscriptionFlow',
+    title: 'Around 50 payment gateways on one billing platform',
+    summary:
+      'I was a product manager on SubscriptionFlow, a recurring billing platform, through its Y Combinator (W22) funding. I led its payment gateway integrations.',
+    facts: [
+      ['Role', 'Product Manager'],
+      ['Company', 'Techloyce'],
+      ['Period', 'Dec 2019 – Apr 2024'],
+      ['Domain', 'SaaS billing · Payments · ERP & CRM'],
+    ],
+    product:
+      'SubscriptionFlow is an automated recurring billing platform. Hundreds of businesses use it, and together they process millions each month. It was part of Y Combinator’s Winter 2022 batch.',
+    did: [
+      'Helped grow the platform through its Y Combinator (W22) funding.',
+      'Led integrations with around 50 payment gateways, including Stripe, PayPal and GoCardless.',
+      'Worked as lead consultant on Odoo, Zoho and SugarCRM implementations.',
+    ],
+    helps: [
+      'Which payment gateway or integration to add next, and which to leave out.',
+      'What belongs in the billing core, and what should stay a custom request.',
+      'How to connect billing to the ERP or CRM your customers already use.',
+    ],
+    link: 'https://www.subscriptionflow.com/',
+  },
+  {
+    slug: 'synkli',
+    name: 'Synkli',
+    title: 'Roadmap, OKRs and launch support for an Australian tax app',
+    summary:
+      'As senior product manager at The Kalculators, I set the FinTech product roadmap and OKRs and supported the launch of Synkli, a tax app for Australian users.',
+    facts: [
+      ['Role', 'Senior Product Manager'],
+      ['Company', 'The Kalculators'],
+      ['Period', 'May 2024 – Sep 2024'],
+      ['Domain', 'FinTech · Tax · Mobile & web'],
+    ],
+    product: 'Synkli is a tax app for Australian users. It runs on mobile and on the web.',
+    did: [
+      'Set the FinTech product roadmap and OKRs.',
+      'Ran the roadmap and OKRs with the engineering team, sprint by sprint.',
+      'Supported the launch of Synkli.',
+    ],
+    helps: [
+      'What must be in the first release, and what can wait until after launch.',
+      'How to turn a roadmap into OKRs the team can follow each sprint.',
+      'How to keep the roadmap, OKRs and sprint plans in step as a launch gets close.',
+    ],
+    link: 'https://synkli.com.au/',
+  },
+];

@@ -1,0 +1,186 @@
+---
+import Page from '../layouts/Page.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { caseStudies, caseStudyPages, fit, offer, proof, samplePlan, servicesIntro, sessionSteps, sessionTopics } from '../data/portfolio';
+
+// Home page cards, with the case study page's own summary as the text
+const cards = caseStudyPages.flatMap((c) => {
+  const card = caseStudies.find((p) => p.page === `/work/${c.slug}/`);
+  return card ? [{ ...card, description: c.summary }] : [];
+});
+---
+<Page
+  title="Services"
+  description="Product sessions for founders of small payments, billing and finance startups without a product manager. One 90-minute session on one product decision, and a one-page plan within two working days."
+  path="/services/"
+>
+  <!-- Hero -->
+  <section class="relative overflow-hidden px-4 pt-36 pb-16 sm:pt-44">
+    <div class="hero-bg pointer-events-none absolute inset-0" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-6xl">
+      <p data-reveal class="font-mono text-xs tracking-widest text-accent uppercase">Services</p>
+      <h1 data-reveal style="--d:80ms" class="mt-5 max-w-4xl text-[2.6rem] leading-[1.04] font-semibold tracking-[-0.035em] text-balance sm:text-6xl lg:text-7xl">
+        Decide what to build next, in <em class="font-serif font-normal tracking-normal text-accent">one session</em>.
+      </h1>
+      <p data-reveal style="--d:160ms" class="mt-6 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">{servicesIntro.lead} {servicesIntro.body}</p>
+      <div data-reveal style="--d:240ms" class="mt-9 flex flex-wrap items-center gap-3">
+        <a href="#contact" class="rounded-xl bg-accent px-5 py-3 font-medium text-accent-ink transition hover:brightness-110">Ask about a session</a>
+        <a href="#work" class="group inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-5 py-3 font-medium transition hover:border-ink/30">
+          See past work <span class="transition group-hover:translate-y-0.5">↓</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who it is for -->
+  <section class="px-4 py-12">
+    <div class="mx-auto max-w-6xl">
+      <div data-reveal class="card grid gap-8 p-6 sm:p-8 lg:grid-cols-[1fr_1.4fr] lg:gap-12">
+        <div>
+          <p class="font-mono text-xs tracking-widest text-accent uppercase">Who it is for</p>
+          <h2 class="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">A good fit if this sounds like you</h2>
+        </div>
+        <ol class="space-y-4 border-line lg:border-l lg:pl-12">
+          {fit.map((line, i) => (
+            <li class="flex gap-4 text-lg leading-relaxed"><span aria-hidden="true" class="mt-1 font-mono text-sm text-subtle">{String(i + 1).padStart(2, '0')}</span>{line}</li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- The offer -->
+  <section id="offer" class="px-4 py-20">
+    <div class="mx-auto max-w-6xl">
+      <div data-reveal class="mb-10">
+        <p class="font-mono text-xs tracking-widest text-accent uppercase">What I offer</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">One session, one decision</h2>
+      </div>
+      <article data-reveal class="card spot grid gap-8 p-6 sm:p-8 lg:grid-cols-[1fr_1.1fr] lg:gap-12">
+        <div>
+          <h3 class="text-2xl font-semibold tracking-tight">{offer.title}</h3>
+          <p class="mt-3 text-lg leading-relaxed text-muted">{offer.summary}</p>
+        </div>
+        <dl class="self-center border-t border-line">
+          {offer.facts.map(([term, value]) => (
+            <div class="grid grid-cols-[6.5rem_1fr] gap-4 border-b border-line py-3">
+              <dt class="font-mono text-xs tracking-widest text-subtle uppercase">{term}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </article>
+
+      <p data-reveal class="mt-12 mb-5 font-mono text-xs tracking-widest text-subtle uppercase">Pick one question for the session</p>
+      <div class="grid gap-5 md:grid-cols-3">
+        {sessionTopics.map((t, i) => (
+          <div data-reveal style={`--d:${i * 70}ms`} class="card p-6">
+            <span class="grid size-10 place-items-center rounded-xl border border-line bg-surface-2 font-mono text-sm text-accent">0{i + 1}</span>
+            <h3 class="mt-6 text-lg font-semibold tracking-tight">{t.title}</h3>
+            <p class="mt-2 leading-relaxed text-muted">{t.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- How a session works -->
+  <section class="px-4 py-20">
+    <div class="mx-auto max-w-6xl">
+      <div data-reveal class="mb-10">
+        <p class="font-mono text-xs tracking-widest text-accent uppercase">How it works</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Three steps, one page at the end</h2>
+      </div>
+      <ol class="grid gap-5 border-t border-line pt-8 md:grid-cols-3 md:gap-10">
+        {sessionSteps.map((s, i) => (
+          <li data-reveal style={`--d:${i * 70}ms`}>
+            <p class="font-mono text-sm text-subtle">Step {i + 1}</p>
+            <h3 class="mt-2 text-lg font-semibold tracking-tight">{s.title}</h3>
+            <p class="mt-2 leading-relaxed text-muted">{s.body}</p>
+          </li>
+        ))}
+      </ol>
+
+      <!-- Sample plan -->
+      <div data-reveal class="card mt-12 p-6 sm:p-8">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-line pb-5">
+          <div>
+            <p class="font-mono text-xs tracking-widest text-accent uppercase">Sample plan</p>
+            <h3 class="mt-3 text-xl font-semibold tracking-tight sm:text-2xl">What the one-page plan looks like</h3>
+          </div>
+          <p class="text-sm text-subtle">An illustration with a made-up company and made-up numbers, not a client plan.</p>
+        </div>
+        <dl class="mt-6 grid gap-x-12 gap-y-6 lg:grid-cols-2">
+          <div>
+            <dt class="font-mono text-xs tracking-widest text-subtle uppercase">Company</dt>
+            <dd class="mt-2 leading-relaxed">{samplePlan.company}</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-xs tracking-widest text-subtle uppercase">Question</dt>
+            <dd class="mt-2 leading-relaxed">{samplePlan.question}</dd>
+          </div>
+          <div class="lg:col-span-2">
+            <dt class="font-mono text-xs tracking-widest text-subtle uppercase">Decision</dt>
+            <dd class="mt-2 text-lg leading-relaxed font-medium">{samplePlan.decision}</dd>
+          </div>
+          <div class="lg:col-span-2">
+            <dt class="font-mono text-xs tracking-widest text-subtle uppercase">Why</dt>
+            <dd class="mt-3">
+              <ul class="space-y-2">
+                {samplePlan.why.map((line) => (
+                  <li class="flex gap-3 leading-relaxed"><span class="mt-[0.65em] size-1 shrink-0 rounded-full bg-accent"></span>{line}</li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+          <div>
+            <dt class="font-mono text-xs tracking-widest text-subtle uppercase">Ships in the next six weeks</dt>
+            <dd class="mt-3">
+              <ol class="space-y-3">
+                {samplePlan.ships.map((line, i) => (
+                  <li class="flex gap-4 leading-relaxed"><span aria-hidden="true" class="mt-0.5 font-mono text-sm text-subtle">{String(i + 1).padStart(2, '0')}</span>{line}</li>
+                ))}
+              </ol>
+            </dd>
+          </div>
+          <div>
+            <dt class="font-mono text-xs tracking-widest text-subtle uppercase">Waits</dt>
+            <dd class="mt-3">
+              <ul class="space-y-3">
+                {samplePlan.waits.map(([item, reason]) => (
+                  <li class="leading-relaxed">{item} <span class="block text-muted">{reason}</span></li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+          <div class="border-t border-line pt-6">
+            <dt class="font-mono text-xs tracking-widest text-subtle uppercase">First step</dt>
+            <dd class="mt-2 leading-relaxed">{samplePlan.firstStep}</dd>
+          </div>
+          <div class="border-line pt-0 lg:border-t lg:pt-6">
+            <dt class="font-mono text-xs tracking-widest text-subtle uppercase">Revisit when</dt>
+            <dd class="mt-2 leading-relaxed">{samplePlan.revisit}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proof and case studies -->
+  <section id="work" class="px-4 py-20">
+    <div class="mx-auto max-w-6xl">
+      <div data-reveal class="mb-10">
+        <p class="font-mono text-xs tracking-widest text-accent uppercase">Why me</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">I have done this work inside billing and finance products</h2>
+      </div>
+      <ul data-reveal class="mb-10 border-t border-line">
+        {proof.map((line) => (
+          <li class="flex gap-3 border-b border-line py-5 text-lg leading-relaxed"><span class="mt-[0.7em] size-1 shrink-0 rounded-full bg-accent"></span>{line}</li>
+        ))}
+      </ul>
+      <div class="grid gap-5 md:grid-cols-2">
+        {cards.map((p, i) => <ProjectCard project={p} index={i} />)}
+      </div>
+    </div>
+  </section>
+</Page>
